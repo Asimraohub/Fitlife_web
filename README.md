@@ -1,4 +1,4 @@
-# FitLife — Workout Portal (Lab Assignment 3)
+# FitLife — Workout Portal 
 
 ## Student information
 - Name: M_Asim
