@@ -1,4 +1,5 @@
-const API_BASE = "http://localhost:5000/api";
+
+const API_BASE = "https://fitlife-web-cyan.vercel.app/api";
 const API_URL = `${API_BASE}/workouts`;
 const SAVED_URL = `${API_BASE}/saved`;
 
@@ -15,15 +16,19 @@ const defaultImage =
 
 export function formatWorkout(workout) {
   if (!workout) return null;
+
   const duration = Number(workout.duration) || 20;
   const difficulty = workout.difficulty || workout.level || "Beginner";
+
   return {
     ...workout,
     id: workout._id || workout.id,
     difficulty,
     level: workout.level || difficulty,
     calories:
-      workout.calories !== undefined && workout.calories !== null && workout.calories !== ""
+      workout.calories !== undefined &&
+      workout.calories !== null &&
+      workout.calories !== ""
         ? Number(workout.calories)
         : Math.round(duration * 8),
     image: workout.image?.trim()
@@ -35,6 +40,7 @@ export function formatWorkout(workout) {
 
 function getAuthHeaders() {
   const token = localStorage.getItem("token");
+
   return token
     ? {
         "Content-Type": "application/json",
@@ -43,7 +49,7 @@ function getAuthHeaders() {
     : { "Content-Type": "application/json" };
 }
 
-// READ: Get all workouts from MongoDB
+// GET ALL WORKOUTS
 export async function getWorkouts() {
   const response = await fetch(API_URL);
   const data = await response.json();
@@ -55,7 +61,7 @@ export async function getWorkouts() {
   return Array.isArray(data) ? data.map(formatWorkout) : [];
 }
 
-// READ: Get single workout from MongoDB
+// GET SINGLE WORKOUT
 export async function getWorkoutById(id) {
   const response = await fetch(`${API_URL}/${id}`);
   const data = await response.json();
@@ -67,13 +73,11 @@ export async function getWorkoutById(id) {
   return formatWorkout(data);
 }
 
-// CREATE: Add new workout to MongoDB
+// ADD WORKOUT
 export async function addWorkout(workout) {
   const response = await fetch(API_URL, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(workout),
   });
 
@@ -86,13 +90,11 @@ export async function addWorkout(workout) {
   return formatWorkout(data);
 }
 
-// UPDATE: Edit existing workout in MongoDB
+// UPDATE WORKOUT
 export async function updateWorkout(id, workout) {
   const response = await fetch(`${API_URL}/${id}`, {
     method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(workout),
   });
 
@@ -105,7 +107,7 @@ export async function updateWorkout(id, workout) {
   return formatWorkout(data);
 }
 
-// DELETE: Remove workout from MongoDB
+// DELETE WORKOUT
 export async function deleteWorkout(id) {
   const response = await fetch(`${API_URL}/${id}`, {
     method: "DELETE",
@@ -120,11 +122,12 @@ export async function deleteWorkout(id) {
   return data;
 }
 
-// SAVED: Get saved workout IDs for logged-in user from MongoDB
+// GET SAVED WORKOUTS
 export async function getSavedWorkoutIds() {
   const response = await fetch(SAVED_URL, {
     headers: getAuthHeaders(),
   });
+
   const data = await response.json();
 
   if (!response.ok) {
@@ -134,13 +137,14 @@ export async function getSavedWorkoutIds() {
   return Array.isArray(data.savedIds) ? data.savedIds : [];
 }
 
-// SAVED: Toggle a saved workout ID in MongoDB for logged-in user
+// TOGGLE SAVED WORKOUT
 export async function toggleSavedWorkout(workoutId) {
   const response = await fetch(`${SAVED_URL}/toggle`, {
     method: "POST",
     headers: getAuthHeaders(),
     body: JSON.stringify({ workoutId }),
   });
+
   const data = await response.json();
 
   if (!response.ok) {
