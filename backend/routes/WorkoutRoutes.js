@@ -1,5 +1,6 @@
 
 const express = require("express");
+const mongoose = require("mongoose");
 const router = express.Router();
 
 const Workout = require("../models/Workout");
@@ -8,9 +9,15 @@ const Workout = require("../models/Workout");
 router.post("/", async (req, res) => {
   try {
     const workout = await Workout.create(req.body);
-    res.status(201).json(workout);
+
+    return res.status(201).json(workout);
+
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    console.error("Create Workout Error:", error.message);
+
+    return res.status(400).json({
+      message: "Unable to create workout."
+    });
   }
 });
 
@@ -18,58 +25,110 @@ router.post("/", async (req, res) => {
 router.get("/", async (req, res) => {
   try {
     const workouts = await Workout.find();
-    res.json(workouts);
+
+    return res.json(workouts);
+
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Get Workouts Error:", error.message);
+
+    return res.status(500).json({
+      message: "Unable to get workouts."
+    });
   }
 });
 
 // READ single workout
 router.get("/:id", async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        message: "Invalid workout ID."
+      });
+    }
+
     const workout = await Workout.findById(req.params.id);
 
     if (!workout) {
-      return res.status(404).json({ message: "Workout not found" });
+      return res.status(404).json({
+        message: "Workout not found."
+      });
     }
 
-    res.json(workout);
+    return res.json(workout);
+
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    console.error("Get Single Workout Error:", error.message);
+
+    return res.status(500).json({
+      message: "Unable to get workout."
+    });
   }
 });
 
 // UPDATE workout
 router.put("/:id", async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        message: "Invalid workout ID."
+      });
+    }
+
     const workout = await Workout.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true, runValidators: true }
+      {
+        new: true,
+        runValidators: true
+      }
     );
 
     if (!workout) {
-      return res.status(404).json({ message: "Workout not found" });
+      return res.status(404).json({
+        message: "Workout not found."
+      });
     }
 
-    res.json(workout);
+    return res.json(workout);
+
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    console.error("Update Workout Error:", error.message);
+
+    return res.status(400).json({
+      message: "Unable to update workout."
+    });
   }
 });
 
 // DELETE workout
 router.delete("/:id", async (req, res) => {
   try {
-    const workout = await Workout.findByIdAndDelete(req.params.id);
-
-    if (!workout) {
-      return res.status(404).json({ message: "Workout not found" });
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        message: "Invalid workout ID."
+      });
     }
 
-    res.json({ message: "Workout deleted successfully" });
+    const workout = await Workout.findByIdAndDelete(
+      req.params.id
+    );
+
+    if (!workout) {
+      return res.status(404).json({
+        message: "Workout not found."
+      });
+    }
+
+    return res.json({
+      message: "Workout deleted successfully."
+    });
+
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    console.error("Delete Workout Error:", error.message);
+
+    return res.status(500).json({
+      message: "Unable to delete workout."
+    });
   }
 });
 

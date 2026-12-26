@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const workoutSchema = new mongoose.Schema(
@@ -23,12 +24,15 @@ const workoutSchema = new mongoose.Schema(
     difficulty: {
       type: String,
       required: true,
-      default: "Beginner"
+      enum: ["Beginner", "Intermediate", "Advanced"],
+      default: "Beginner",
+      trim: true
     },
 
     calories: {
       type: Number,
-      min: 0
+      min: 0,
+      default: 0
     },
 
     image: {
