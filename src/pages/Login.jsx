@@ -16,7 +16,7 @@ import { useSaved } from "../context/SavedContext";
 import "../style/Auth.css";
 
 // Deployed backend URL
-const API_BASE = "https://fitlife-web-cyan.vercel.app/api";
+const API_BASE =  "/api";
 
 function Login() {
   const navigate = useNavigate();
