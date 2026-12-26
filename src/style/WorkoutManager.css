@@ -1,0 +1,208 @@
+.manager-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #d0ff73 0%, #b7f34a 60%, #99e231 100%);
+  color: #070a08;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 12px 26px -10px rgba(183, 243, 74, 0.55);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.manager-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -10px rgba(183, 243, 74, 0.72);
+}
+
+.manager-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.manager-form {
+  background: rgba(14, 20, 15, 0.85);
+  border: 1px solid rgba(183, 243, 74, 0.22);
+  border-radius: 24px;
+  padding: 30px;
+  margin: 26px 0;
+  color: #edf3ea;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 30px 70px -25px rgba(0, 0, 0, 0.88);
+}
+
+.manager-form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.manager-form-heading h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  color: #b7f34a;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.manager-form form {
+  display: flex;
+  flex-direction: column;
+}
+
+.manager-form label {
+  margin-bottom: 7px;
+  color: #cfd9cc;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.manager-form input,
+.manager-form select,
+.manager-form textarea {
+  width: 100%;
+  background: rgba(7, 10, 8, 0.82);
+  color: #edf3ea;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 13px 14px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.manager-form input:focus,
+.manager-form select:focus,
+.manager-form textarea:focus {
+  border-color: rgba(183, 243, 74, 0.58);
+  box-shadow: 0 0 0 4px rgba(183, 243, 74, 0.12);
+}
+
+.manager-form textarea {
+  resize: vertical;
+}
+
+.manager-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #edf3ea;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.manager-icon:hover {
+  background: rgba(183, 243, 74, 0.16);
+  color: #b7f34a;
+}
+
+.manager-form-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.manager-cancel {
+  background: rgba(255, 255, 255, 0.06);
+  color: #edf3ea;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 12px 22px;
+  border-radius: 999px;
+  margin-top: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.manager-cancel:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.manager-card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+.manager-edit,
+.manager-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+
+.manager-edit {
+  color: #b7f34a;
+  background: rgba(183, 243, 74, 0.08);
+  border: 1px solid rgba(183, 243, 74, 0.32);
+}
+
+.manager-edit:hover {
+  background: #b7f34a;
+  color: #070a08;
+}
+
+.manager-delete {
+  color: #ff8c8c;
+  background: rgba(255, 107, 107, 0.08);
+  border: 1px solid rgba(255, 107, 107, 0.32);
+}
+
+.manager-delete:hover {
+  background: #ff6b6b;
+  color: #fff;
+}
+
+.manager-success {
+  background: rgba(183, 243, 74, 0.1);
+  color: #b7f34a;
+  border: 1px solid rgba(183, 243, 74, 0.35);
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin: 16px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.manager-error {
+  background: rgba(255, 107, 107, 0.1);
+  color: #ff9c9c;
+  border: 1px solid rgba(255, 107, 107, 0.35);
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin: 16px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .manager-form {
+    padding: 20px;
+  }
+
+  .manager-form-heading h2 {
+    font-size: 20px;
+  }
+}
