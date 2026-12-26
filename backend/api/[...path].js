@@ -1,5 +1,6 @@
 
-const { app, connectDB } = require("../server");
+const app = require("../server");
+const connectDB = app.connectDB;
 
 module.exports = async (req, res) => {
   try {
@@ -7,6 +8,7 @@ module.exports = async (req, res) => {
     return app(req, res);
   } catch (error) {
     console.error("API Error:", error);
+
     return res.status(500).json({
       message: "Backend connection failed"
     });

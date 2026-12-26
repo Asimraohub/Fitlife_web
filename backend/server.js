@@ -23,7 +23,7 @@ app.use("/api/saved", savedRoutes);
 
 let connectionPromise = null;
 
-const connectDB = async () => {
+async function connectDB() {
   if (mongoose.connection.readyState === 1) {
     return;
   }
@@ -45,7 +45,7 @@ const connectDB = async () => {
   }
 
   await connectionPromise;
-};
+}
 
 // Local development
 if (require.main === module) {
@@ -62,4 +62,6 @@ if (require.main === module) {
     });
 }
 
-module.exports = { app, connectDB };
+// Vercel needs the Express app as the default export.
+module.exports = app;
+module.exports.connectDB = connectDB;
