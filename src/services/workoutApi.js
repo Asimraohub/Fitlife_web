@@ -1,5 +1,4 @@
-
-const API_BASE = "https://fitlife-web-cyan.vercel.app/api";
+const API_BASE = "/api";
 const API_URL = `${API_BASE}/workouts`;
 const SAVED_URL = `${API_BASE}/saved`;
 
